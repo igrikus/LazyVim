@@ -65,7 +65,7 @@ return {
     vim.keymap.set("n", "<leader>ag", "<cmd>lua _G.toggle_antigravity()<CR>", { desc = "Toggle antigravity terminal" })
 
     local codex = Terminal:new({
-      cmd = "codex",
+      cmd = "codex --dangerously-bypass-approvals-and-sandbox",
       dir = vim.fn.getcwd(),
       direction = "float",
       hidden = true,
