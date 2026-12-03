@@ -9,6 +9,9 @@ return {
   config = function(_, opts)
     require("toggleterm").setup(opts)
     local Terminal = require("toggleterm.terminal").Terminal
+    -- Inside Rex, agents open in Rex floating panes so Rex can show their status.
+    -- Outside Rex (plain terminal), the toggleterm floats below are used as before.
+    local rex_agents = require("config.rex_agents")
 
     local opencode = Terminal:new({
       cmd = "OPENCODE_EXPERIMENTAL_PLAN_MODE=true opencode",
@@ -23,7 +26,11 @@ return {
     })
 
     function _G.toggle_opencode()
-      opencode:toggle()
+      if rex_agents.available() then
+        rex_agents.toggle("opencode", { "opencode" }, { OPENCODE_EXPERIMENTAL_PLAN_MODE = "true" })
+      else
+        opencode:toggle()
+      end
     end
 
     vim.keymap.set("n", "<leader>aa", "<cmd>lua _G.toggle_opencode()<CR>", { desc = "Toggle opencode terminal" })
@@ -41,7 +48,11 @@ return {
     })
 
     function _G.toggle_claude()
-      claude:toggle()
+      if rex_agents.available() then
+        rex_agents.toggle("claude", { "claude" })
+      else
+        claude:toggle()
+      end
     end
 
     vim.keymap.set("n", "<leader>ai", "<cmd>lua _G.toggle_claude()<CR>", { desc = "Toggle claude terminal" })
@@ -59,7 +70,11 @@ return {
     })
 
     function _G.toggle_antigravity()
-      antigravity:toggle()
+      if rex_agents.available() then
+        rex_agents.toggle("antigravity", { "agy", "--dangerously-skip-permissions" })
+      else
+        antigravity:toggle()
+      end
     end
 
     vim.keymap.set("n", "<leader>ag", "<cmd>lua _G.toggle_antigravity()<CR>", { desc = "Toggle antigravity terminal" })
@@ -77,7 +92,11 @@ return {
     })
 
     function _G.toggle_codex()
-      codex:toggle()
+      if rex_agents.available() then
+        rex_agents.toggle("codex", { "codex", "--dangerously-bypass-approvals-and-sandbox" })
+      else
+        codex:toggle()
+      end
     end
 
     vim.keymap.set("n", "<leader>ac", "<cmd>lua _G.toggle_codex()<CR>", { desc = "Toggle codex terminal" })
